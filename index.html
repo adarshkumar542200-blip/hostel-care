@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelCare - Complaint Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginPage" class="login-page">
+  <div class="login-box">
+    <h1>HostelCare</h1>
+    <p>Student Hostel Complaint Portal</p>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside class="sidebar">
+    <h2>HostelCare</h2>
+    <p class="welcome">Welcome, <span id="displayUser"></span></p>
+    <nav>
+      <button class="nav-btn" data-page="dashboard">Dashboard</button>
+      <button class="nav-btn" data-page="new">New Complaint</button>
+      <button class="nav-btn" data-page="complaints">My Complaints</button>
+      <button class="nav-btn" data-page="track">Track Status</button>
+      <button class="nav-btn" data-page="help">Help</button>
+    </nav>
+    <button id="logout">Logout</button>
+  </aside>
+
+  <main class="content">
+    <header>
+      <h1 id="pageTitle">Dashboard</h1>
+      <p id="subtitle">Welcome to your student portal.</p>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="stats">
+        <div class="stat"><h3 id="total">0</h3><p>Total</p></div>
+        <div class="stat"><h3 id="registered">0</h3><p>Registered</p></div>
+        <div class="stat"><h3 id="progress">0</h3><p>In Progress</p></div>
+        <div class="stat"><h3 id="resolved">0</h3><p>Resolved</p></div>
+      </div>
+      <h2>Recent Complaints</h2>
+      <div id="recentList" class="recent-list"></div>
+      <div class="shortcuts">
+        <button data-go="new">File New</button>
+        <button data-go="track">Track</button>
+      </div>
+    </section>
+
+    <section id="new" class="page">
+      <form id="complaintForm">
+        <input type="text" id="student" placeholder="Student Name" required>
+        <input type="text" id="room" placeholder="Room Number" required>
+        <select id="category" required>
+          <option value="">Select Category</option>
+          <option>Electrical</option>
+          <option>Plumbing</option>
+          <option>Furniture</option>
+          <option>Cleaning</option>
+          <option>Other</option>
+        </select>
+        <select id="urgency" required>
+          <option value="">Urgency</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+        <textarea id="description" placeholder="Describe the issue..." required></textarea>
+        <button type="submit">Submit Complaint</button>
+      </form>
+    </section>
+
+    <section id="complaints" class="page">
+      <div class="controls">
+        <input type="text" id="search" placeholder="Search...">
+        <select id="filter">
+          <option>All</option>
+          <option>Registered</option>
+          <option>Assigned</option>
+          <option>In Progress</option>
+          <option>Resolved</option>
+        </select>
+        <button id="exportBtn">Export CSV</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Room</th><th>Category</th><th>Urgency</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="complaintList"></tbody>
+      </table>
+      <p id="emptyMessage">No complaints yet.</p>
+    </section>
+
+    <section id="track" class="page">
+      <input type="text" id="trackId" placeholder="Enter Ticket ID (e.g. HC12345678)">
+      <button id="trackBtn">Track</button>
+      <div id="trackResult"></div>
+    </section>
+
+    <section id="help" class="page">
+      <h2>Help & Support</h2>
+      <p>For urgent issues contact the hostel warden directly.</p>
+      <p>Email: hostel@college.edu | Phone: +91-XXXX-XXXXXX</p>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
